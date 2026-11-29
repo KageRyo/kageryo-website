@@ -45,19 +45,19 @@ const focusTab = async index => {
   tabRefs.value[normalizedIndex]?.focus()
 }
 
-const handleKeydown = (event, index) => {
+const handleKeydown = async (event, index) => {
   if (event.key === 'ArrowRight') {
     event.preventDefault()
-    focusTab(index + 1)
+    await focusTab(index + 1)
   } else if (event.key === 'ArrowLeft') {
     event.preventDefault()
-    focusTab(index - 1)
+    await focusTab(index - 1)
   } else if (event.key === 'Home') {
     event.preventDefault()
-    focusTab(0)
+    await focusTab(0)
   } else if (event.key === 'End') {
     event.preventDefault()
-    focusTab(props.accounts.length - 1)
+    await focusTab(props.accounts.length - 1)
   }
 }
 </script>

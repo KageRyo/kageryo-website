@@ -1,6 +1,5 @@
 <template>
   <!-- 未完成功能模態框 -->
-  <!-- eslint-disable-next-line vuejs-accessibility/click-events-have-key-events, vuejs-accessibility/no-static-element-interactions -->
   <dialog
     ref="modalDialog"
     class="ts-modal"
@@ -8,7 +7,6 @@
     aria-labelledby="unfinished-modal-title"
     @cancel.prevent="modalStore.closeUnfinishedModal"
     @close="modalStore.closeUnfinishedModal"
-    @click="handleBackdropClick"
   >
     <div class="content">
       <div class="ts-content">
@@ -33,6 +31,7 @@
 </template>
 
 <script setup>
+import { useEventListener } from '@vueuse/core'
 import { ref, watch } from 'vue'
 import { useModalStore } from '../../stores/modal'
 
@@ -51,10 +50,11 @@ watch(
   }
 )
 
-// 處理點擊背景關閉
+// 點擊背景關閉；鍵盤使用者按 Esc 會觸發原生的 cancel 事件
 const handleBackdropClick = event => {
   if (event.target === modalDialog.value) {
     modalStore.closeUnfinishedModal()
   }
 }
+useEventListener(modalDialog, 'click', handleBackdropClick)
 </script>

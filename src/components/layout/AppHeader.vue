@@ -184,12 +184,12 @@ const closeLanguageMenu = (restoreFocus = false) => {
   if (restoreFocus) nextTick(() => languageTrigger.value?.focus())
 }
 
-const toggleLanguageMenu = () => {
+const toggleLanguageMenu = async () => {
   if (languageMenuOpen.value) closeLanguageMenu()
-  else openLanguageMenu()
+  else await openLanguageMenu()
 }
 
-const onLanguageTriggerKeydown = event => {
+const onLanguageTriggerKeydown = async event => {
   if (
     event.key === 'ArrowDown' ||
     event.key === 'ArrowUp' ||
@@ -198,7 +198,7 @@ const onLanguageTriggerKeydown = event => {
   ) {
     event.preventDefault()
     if (languageMenuOpen.value) closeLanguageMenu()
-    else openLanguageMenu(event.key === 'ArrowUp' ? 'last' : 'first')
+    else await openLanguageMenu(event.key === 'ArrowUp' ? 'last' : 'first')
   }
 }
 

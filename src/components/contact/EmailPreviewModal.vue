@@ -1,11 +1,9 @@
 <template>
-  <!-- eslint-disable-next-line vuejs-accessibility/click-events-have-key-events, vuejs-accessibility/no-static-element-interactions -->
   <dialog
     ref="dialog"
     class="ts-modal"
     aria-labelledby="email-preview-title"
     @cancel.prevent="close"
-    @click="handleBackdropClick"
   >
     <div class="content">
       <div class="ts-content has-vertically-padded">
@@ -91,6 +89,7 @@
 </template>
 
 <script setup>
+import { useEventListener } from '@vueuse/core'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { copyText, createMailtoUrl } from '../../composables/useMailto'
@@ -145,11 +144,13 @@ const openMailClient = () => {
   status.value = t('contact.form.mailOpened')
 }
 
+// 點擊背景關閉；鍵盤使用者按 Esc 會觸發原生的 cancel 事件
 const handleBackdropClick = event => {
   if (event.target === dialog.value) {
     close()
   }
 }
+useEventListener(dialog, 'click', handleBackdropClick)
 </script>
 
 <style scoped>
