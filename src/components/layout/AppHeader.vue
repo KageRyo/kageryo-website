@@ -241,7 +241,7 @@ const changeLocale = async value => {
     await setLocale(value)
     localStorage.setItem('locale', value)
     closeLanguageMenu(true)
-  } catch (error) {
+  } catch {
     languageError.value = true
     closeLanguageMenu(true)
   } finally {
