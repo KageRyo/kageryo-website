@@ -24,7 +24,7 @@ export default {
     kserveProject: {
       title: 'KageRyo Developer - KServe (CNCF) へのコントリビュート',
       description:
-        'Chien-Hsun Chang による CNCF KServe へのコントリビュート：ユーザーのロギング設定を上書きする問題の修正はマージ済み。Ingress の作成を無効にしたときに長すぎるドメインで調整が失敗する問題の修正と、ServingRuntime への runtimeClassName 対応の 2 件はレビュー中です。'
+        'CNCF KServe で 3 件の PR がアップストリームにマージされました。RuntimeClass 対応、RawDeployment のリコンサイル修正、Python SDK のログ設定修正です。'
     },
     tagTwinProject: {
       title:
@@ -110,7 +110,7 @@ export default {
       },
       projects: {
         kserve:
-          'CNCF KServe に継続的にコントリビュートし、Python、Go、Kubernetes のコントローラー／CRD、Helm を扱っています。Python SDK がユーザーのロギングハンドラーを上書きする問題を修正してアップストリームにマージされ、Ingress の作成を無効にしたときの長すぎるドメインの検証の修正と、ServingRuntimePodSpec／WorkerSpec の runtimeClassName 対応も PR を提出し、現在レビュー中です。',
+          'CNCF KServe で 3 件の PR がアップストリームにマージされました。GPU 向けやサンドボックス型のランタイムで使える RuntimeClass 対応、RawDeployment のリコンサイル修正、Python SDK のログ設定修正です。',
         tagTwin:
           'デジタルツインシステム設計グループのリーダーとして 4 名の国際チームを率い、嘉義県民雄郷を検証フィールドとする TAG-Twin を構築。FastAPI、PostgreSQL/PostGIS、Redis でコア基盤を作り、地形・道路・降雨・浸水・リスク情報を統合し、API／WebSocket で洪水シミュレーションと Unreal Engine 5 の可視化をつないでいます。',
         federatedAqi:
@@ -361,7 +361,7 @@ export default {
           role: 'オープンソースコントリビューター',
           period: '2025年9月 ~ 現在',
           summary:
-            'CNCF KServe に継続的にコントリビュートし、Python、Go、Kubernetes のコントローラー／CRD、Helm、ServingRuntime を扱っています。Python のロギング設定がユーザーのハンドラーを上書きする問題を修正してアップストリームにマージされ、RawDeployment と disableIngressCreation の組み合わせで長すぎる DNS ホスト名により InferenceService の調整が失敗する問題の修正と、ServingRuntimePodSpec／WorkerSpec の runtimeClassName 対応も提出しています。',
+            'CNCF KServe で 3 件の PR がアップストリームにマージされました。Go コントローラーと CRD を拡張し、ServingRuntime と WorkerSpec で RuntimeClass を指定できるようにしました。また、RawDeployment で Ingress の作成を無効にした際、長すぎる DNS 名で InferenceService のリコンサイルが失敗する問題と、Python SDK がユーザーのログ設定を上書きする問題を修正しました。',
           imageAlt: 'GitHub 上でマージされた KServe のプルリクエスト #4687'
         },
         tagTwin: {
@@ -484,7 +484,7 @@ export default {
     kserve: {
       title: 'KServe (CNCF) へのコントリビュート',
       overview: [
-        'KServe は、Kubernetes 上で機械学習の推論サービスをデプロイ・管理するための CNCF のオープンソースプラットフォームです。Python SDK がユーザーのロギング設定を上書きしてしまう問題の修正、Ingress の作成を無効にしたときに長すぎるドメイン名で InferenceService の調整（reconcile）が失敗する問題の修正、ServingRuntime で Kubernetes の RuntimeClass を指定できるようにする変更の 3 件を提出しました。'
+        'KServe は、Kubernetes 上で機械学習の推論サービスをデプロイ・管理するための CNCF のオープンソースプラットフォームです。私の PR のうち、RuntimeClass 対応、Ingress の作成を無効にした場合の RawDeployment のリコンサイル修正、Python SDK のログ設定修正の 3 件がアップストリームにマージされました。'
       ],
       problem: [
         'ロギング設定：log_config を渡さない場合、configure_logging() は常に KServe の既定の dictConfig を適用し、ユーザーが設定済みのハンドラーやフォーマットを上書きしていました。独自のロギングを持つアプリケーションに KServe を組み込みにくい原因になっていました（kserve/kserve#3919）。',
@@ -492,7 +492,7 @@ export default {
         'RuntimeClass：ServingRuntime で runtimeClassName（nvidia、kata、gvisor など）を指定できず、GPU パススルーやサンドボックス型コンテナランタイムを使う際の一般的な要件を満たせませんでした（kserve/kserve#5057）。'
       ],
       role: [
-        '3 件とも自分で実装して Pull Request を提出しました。コード変更、ユニットテスト、自動生成ファイルの更新、PR の説明を含みます。'
+        '2 件のバグ修正と RuntimeClass 対応を実装し、ユニットテストと回帰テストを追加しました。アップストリームのレビューに対応し、RuntimeClass 対応では自動生成される CRD と Python SDK も更新しました。'
       ],
       architecture: [
         'Python SDK（kserve/logging.py）：configure_logging() で logger.hasHandlers() により kserve ロガーに直接または継承されたハンドラーがあるかを確認し、log_config が未指定でハンドラーが既にある場合は再設定せずに終了します。',
@@ -509,8 +509,8 @@ export default {
       ],
       outcomes: [
         'ロギングの修正（kserve/kserve#4687）は 2026 年 3 月にアップストリームへマージされました。ユーザーのハンドラーの保持、未設定時の既定適用、明示的な設定による上書きの 3 つのユニットテストを追加しています。',
-        'ドメイン検証の修正（kserve/kserve#4919）では、Ingress の作成を無効にしたときは長すぎる DNS ラベルでもエラーにならず、有効なときは引き続き検証されることを確かめる 2 つのユニットテストを追加しました。PR は現在レビュー中です。',
-        'runtimeClassName 対応（kserve/kserve#5198）では、フィールドのマージと上書きのユニットテストを追加し、runtimeClassName: nvidia の ServingRuntime をローカルで作成して、生成された PodSpec に反映されることを確認しました。'
+        'ドメイン検証の修正（kserve/kserve#4919）は 2026 年 12 月 11 日（UTC+8）にマージされました。回帰テストでは、Ingress の作成を無効にすると長すぎる DNS ラベルでもリコンサイルでき、有効な場合は引き続き DNS 検証が行われることを確認しています。',
+        'RuntimeClass 対応（kserve/kserve#5198）は 2026 年 12 月 10 日（UTC+8）にマージされました。runtimeClassName のマージと上書きをユニットテストで確認しました。また、ローカルで runtimeClassName: nvidia を指定した ServingRuntime を作成し、その値が PodSpec に渡ることを確認しました。'
       ],
       contributions: {
         logging: 'ロギング設定の修正',

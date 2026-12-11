@@ -23,7 +23,7 @@ export default {
     kserveProject: {
       title: 'KageRyo Developer - KServe (CNCF) 開源貢獻',
       description:
-        '張健勳在 CNCF KServe 的開源貢獻：已合併的修正讓 Python SDK 不再覆蓋使用者的日誌設定；另有兩項審查中的變更，修正停用 Ingress 建立時過長網域造成的調和失敗，以及為 ServingRuntime 加入 runtimeClassName 支援。'
+        '張健勳為 CNCF KServe 貢獻的 3 支 PR 已合併至上游，包含 RuntimeClass 支援、RawDeployment 的 Reconciliation 修正，以及 Python SDK 日誌修正。'
     },
     tagTwinProject: {
       title: 'KageRyo Developer - 智慧防災數位孿生系統（TAG-Twin）',
@@ -105,7 +105,7 @@ export default {
       },
       projects: {
         kserve:
-          '持續參與 CNCF KServe 開源專案，涵蓋 Python、Go、Kubernetes Controller／CRD 與 Helm。修正 Python SDK 覆寫使用者 logging handlers 的問題，已合併至上游；另提交停用 Ingress 建立時過長網域的驗證修正，以及 ServingRuntimePodSpec／WorkerSpec 的 runtimeClassName 支援，目前仍在審查中。',
+          '3 支 PR 已合併至 CNCF KServe 上游。為 GPU 和隔離式容器執行環境加入 RuntimeClass 支援，修正 RawDeployment 的 Reconciliation 失敗問題，並讓 Python SDK 保留使用者的日誌（Logging）設定。',
         tagTwin:
           '擔任數位孿生系統設計組組長，帶領 4 人跨國研究團隊，以嘉義縣民雄鄉為驗證場域建置 TAG-Twin。使用 FastAPI、PostgreSQL／PostGIS 與 Redis 建置核心平台，整合地形、道路、降雨、淹水與風險資訊，並以 API／WebSocket 串接洪水模擬與 Unreal Engine 5 視覺化。',
         federatedAqi:
@@ -341,7 +341,7 @@ export default {
           role: '開源貢獻者',
           period: '2025/09 ~ 現在',
           summary:
-            '持續參與 CNCF KServe 開源專案，涵蓋 Python、Go、Kubernetes Controller／CRD、Helm 與 ServingRuntime：修正 Python logging configuration 覆寫使用者 logging handlers 的問題（已合併至上游），並提交 RawDeployment + disableIngressCreation 情境下過長 DNS hostname 導致 InferenceService 調和失敗的修正，以及 ServingRuntimePodSpec／WorkerSpec 的 runtimeClassName 支援。',
+            '3 支 PR 已合併至 CNCF KServe 上游。擴充 Go Controller 與 CRD，讓 ServingRuntime 和 WorkerSpec 支援 RuntimeClass。修正 RawDeployment 停用 Ingress 建立後，過長的 DNS 名稱會讓 InferenceService 的 Reconciliation 失敗的問題，也讓 Python SDK 保留使用者的日誌（Logging）設定。',
           imageAlt: 'GitHub 上已合併的 KServe Pull Request #4687 頁面'
         },
         tagTwin: {
@@ -460,20 +460,20 @@ export default {
     kserve: {
       title: 'KServe (CNCF) 開源貢獻',
       overview: [
-        'KServe 是 CNCF 旗下、在 Kubernetes 上部署與管理機器學習模型推論服務的開源平台。我提交了三項改動：修正 Python SDK 會覆蓋使用者日誌設定的問題、修正停用 Ingress 建立時過長網域名稱讓 InferenceService 無法調和（reconcile）的問題，以及讓 ServingRuntime 可以指定 Kubernetes RuntimeClass。'
+        'KServe 是 CNCF 旗下的開源平台，用於在 Kubernetes 上部署與管理機器學習推論服務。我有 3 支 PR 已合併至上游，包含 RuntimeClass 支援、RawDeployment 停用 Ingress 建立時的 Reconciliation 修正，以及 Python SDK 日誌修正。'
       ],
       problem: [
-        '日誌設定：未傳入 log_config 時，configure_logging() 一律套用 KServe 預設的 dictConfig，覆蓋使用者已設定好的 handler 與格式，讓 KServe 難以整合進有自己日誌流程的應用程式（kserve/kserve#3919）。',
-        '網域驗證：在 RawDeployment 模式設定 disableIngressCreation: true 時，Ingress 與 HTTPRoute 由使用者自行管理，產生的網域只用於狀態顯示；但 namespace 與名稱組合過長、超過 DNS 標籤 63 字元上限時，嚴格的網域驗證仍會讓 InferenceService 調和失敗（kserve/kserve#4807）。',
+        '日誌（Logging）設定：未傳入 log_config 時，configure_logging() 一律套用 KServe 預設的 dictConfig，覆蓋使用者已設定好的 handler 與格式，讓 KServe 難以整合進有自己日誌流程的應用程式（kserve/kserve#3919）。',
+        '網域驗證：在 RawDeployment 模式設定 disableIngressCreation: true 時，Ingress 與 HTTPRoute 由使用者自行管理，產生的網域只用於狀態顯示；但 namespace 與名稱組合過長、超過 DNS 標籤 63 字元上限時，嚴格的網域驗證仍會讓 InferenceService 的 Reconciliation 失敗（kserve/kserve#4807）。',
         'RuntimeClass：ServingRuntime 無法指定 runtimeClassName（例如 nvidia、kata、gvisor），而這是使用 GPU passthrough 或沙箱容器執行環境時常見的需求（kserve/kserve#5057）。'
       ],
       role: [
-        '三項改動皆由我實作並提交 Pull Request，內容包含程式修改、單元測試、自動產生檔案的更新與 PR 說明。'
+        '我實作兩項修正和 RuntimeClass 功能、撰寫單元測試與回歸測試，並和上游審查者討論修改。新增 RuntimeClass 支援時，也同步更新自動產生的 CRD 和 Python SDK。'
       ],
       architecture: [
         'Python SDK（kserve/logging.py）：在 configure_logging() 加入判斷，以 logger.hasHandlers() 偵測 kserve logger 上直接或繼承而來的 handler；未指定 log_config 且已有 handler 時直接返回，不再覆寫。',
-        'Go 控制器（ingress/domain.go）：GenerateDomainName() 與 GenerateInternalDomainName() 只在未停用 Ingress 建立時，才以 IsFullyQualifiedDomainName() 驗證產生的網域；停用時直接回傳網域。',
-        'Go 控制器與 CRD：在 v1alpha1 的 ServingRuntimePodSpec 新增 RuntimeClassName 欄位，並在 InferenceService 的 MergePodSpec 中合併；WorkerSpec 透過內嵌結構一併支援。',
+        'Go Controller（ingress/domain.go）：GenerateDomainName() 與 GenerateInternalDomainName() 只在未停用 Ingress 建立時，才以 IsFullyQualifiedDomainName() 驗證產生的網域；停用時直接回傳網域。',
+        'Go Controller 與 CRD：在 v1alpha1 的 ServingRuntimePodSpec 新增 RuntimeClassName 欄位，並在 InferenceService 的 MergePodSpec 中合併；WorkerSpec 透過內嵌結構一併支援。',
         '自動產生檔案：同步更新 CRD（Helm chart 與 config）、deepcopy、OpenAPI／Swagger，以及 Python SDK 的模型與文件。'
       ],
       tradeoffs: [
@@ -485,11 +485,11 @@ export default {
       ],
       outcomes: [
         '日誌修正（kserve/kserve#4687）已於 2026 年 3 月合併至上游，並新增三個單元測試：保留使用者的 handler、未設定時套用預設、明確設定時覆寫。',
-        '網域驗證修正（kserve/kserve#4919）新增兩個單元測試：停用 Ingress 建立時，過長的 DNS 標籤不再報錯；啟用時仍會驗證並回傳錯誤。PR 目前仍在審查中。',
-        'runtimeClassName 支援（kserve/kserve#5198）新增合併與覆寫兩個單元測試，並在本機建立 runtimeClassName: nvidia 的 ServingRuntime，確認產生的 PodSpec 帶有該欄位。'
+        '網域驗證修正（kserve/kserve#4919）於 2026 年 12 月 11 日（UTC+8）合併。回歸測試涵蓋兩種情境：停用 Ingress 建立時，過長的 DNS 標籤不再中斷 Reconciliation。啟用時仍會驗證 DNS 名稱。',
+        'RuntimeClass 支援（kserve/kserve#5198）於 2026 年 12 月 10 日（UTC+8）合併。單元測試涵蓋 runtimeClassName 的合併與覆寫。我也在本機用 runtimeClassName: nvidia 建立 ServingRuntime，確認欄位有傳到 PodSpec。'
       ],
       contributions: {
-        logging: '日誌設定修正',
+        logging: '日誌（Logging）設定修正',
         domainValidation: '過長網域驗證修正',
         runtimeClassName: 'runtimeClassName 支援'
       },

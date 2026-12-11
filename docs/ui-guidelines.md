@@ -194,7 +194,9 @@ From 768px to 1199.98px, the introduction comes first, with greeting and details
 └─────────────────────────────────────────────────────────────────┘
  01 / CONTRIBUTIONS  │ ✓ Merged  Logging configuration fix
  Contributions at a  │           kserve#4687 · kserve#3919
- Glance              │ ○ Open    runtimeClassName support
+ Glance              │ ✓ Merged  Long domain validation fix
+                     │           kserve#4919 · kserve#4807
+                     │ ✓ Merged  RuntimeClass support
                      │           kserve#5198 · kserve#5057
  ─────────────────────────────────────────────────────────────────
  02 / PROBLEM        │ Problem & Goal paragraphs / list
@@ -204,7 +206,7 @@ From 768px to 1199.98px, the introduction comes first, with greeting and details
  ─────────────────────────────────────────────────────────────────
  04 / ARCHITECTURE   │ ┌ diagram: where each change takes effect ┐
  Architecture        │ │ configure_logging() → hasHandlers() → … │
-                     │ └ caption: drawn from kserve#4687, #5198 ─┘
+                     │ └ caption: from kserve#4687, #4919, #5198 ─┘
                      │ • details …
  ─────────────────────────────────────────────────────────────────
  05 / TRADE-OFFS  ·  06 / OUTCOMES  ·  07 / MEDIA (only if any)
