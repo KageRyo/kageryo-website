@@ -24,7 +24,7 @@ export default {
     kserveProject: {
       title: 'KageRyo Developer - KServe (CNCF) Open Source Contributions',
       description:
-        "Chien-Hsun Chang's CNCF KServe contributions: a merged fix that stops KServe overriding user logging configuration, and two changes in review that fix InferenceServices failing to reconcile on overlong domains when ingress creation is disabled and add runtimeClassName support to ServingRuntime."
+        'Three CNCF KServe pull requests merged upstream: RuntimeClass support for ServingRuntime and WorkerSpec, a RawDeployment reconciliation fix, and a Python SDK logging fix.'
     },
     tagTwinProject: {
       title:
@@ -111,7 +111,7 @@ export default {
       },
       projects: {
         kserve:
-          'Ongoing contributions to CNCF KServe across Python, Go, Kubernetes controllers and CRDs, and Helm. Fixed the Python SDK overriding user logging handlers, merged upstream; also submitted a fix for overlong domains when ingress creation is disabled and runtimeClassName support for ServingRuntimePodSpec and WorkerSpec, both still under review.',
+          'Three PRs merged upstream in CNCF KServe: RuntimeClass support for GPU and isolated runtimes, a RawDeployment reconciliation fix, and a Python SDK fix that preserves custom logging.',
         tagTwin:
           'As head of the digital twin system design group, I lead a 4-member international team building TAG-Twin, validated in Minxiong Township, Chiayi County. The core platform uses FastAPI, PostgreSQL/PostGIS, and Redis to integrate terrain, road, rainfall, flood, and risk data, and connects flood simulation and Unreal Engine 5 visualization through APIs and WebSocket.',
         federatedAqi:
@@ -363,7 +363,7 @@ export default {
           role: 'Open Source Contributor',
           period: 'Sep 2025 – Present',
           summary:
-            'Ongoing contributions to CNCF KServe across Python, Go, Kubernetes controllers and CRDs, Helm, and ServingRuntime: fixed the Python logging configuration overriding user logging handlers (merged upstream), and submitted a fix for InferenceServices failing to reconcile on overlong DNS hostnames with RawDeployment and disableIngressCreation, plus runtimeClassName support for ServingRuntimePodSpec and WorkerSpec.',
+            'Three PRs merged upstream in CNCF KServe. Extended the Go controller and CRDs with RuntimeClass support for ServingRuntime and WorkerSpec, fixed InferenceService reconciliation for long DNS names when RawDeployment skips ingress creation, and preserved user logging in the Python SDK.',
           imageAlt: 'The merged KServe pull request #4687 on GitHub'
         },
         tagTwin: {
@@ -486,7 +486,7 @@ export default {
     kserve: {
       title: 'Contributing to KServe (CNCF)',
       overview: [
-        'KServe is a CNCF open-source platform for deploying and managing machine learning inference services on Kubernetes. I submitted three changes: a fix for the Python SDK overriding user logging configuration, a fix for InferenceServices failing to reconcile when ingress creation is disabled and the generated domain is too long, and support for choosing a Kubernetes RuntimeClass in a ServingRuntime.'
+        'KServe is a CNCF open-source platform for deploying and managing machine learning inference services on Kubernetes. Three of my PRs merged upstream: RuntimeClass support, a fix for RawDeployment reconciliation with ingress creation disabled, and a Python SDK logging fix.'
       ],
       problem: [
         "Logging: when no log_config was passed, configure_logging() always applied KServe's default dictConfig, replacing handlers and formats the user had already set up. That made KServe hard to embed in applications with their own logging (kserve/kserve#3919).",
@@ -494,7 +494,7 @@ export default {
         'RuntimeClass: a ServingRuntime could not set runtimeClassName (for example nvidia, kata, or gvisor), a common requirement for GPU passthrough and sandboxed container runtimes (kserve/kserve#5057).'
       ],
       role: [
-        'I implemented and submitted all three pull requests, including the code changes, unit tests, regenerated artifacts, and PR descriptions.'
+        'I implemented both fixes and the RuntimeClass feature, wrote unit and regression tests, and worked with upstream reviewers. For RuntimeClass support, I also updated the generated CRDs and Python SDK.'
       ],
       architecture: [
         'Python SDK (kserve/logging.py): configure_logging() now checks logger.hasHandlers() for direct or inherited handlers on the kserve logger, and returns early without reconfiguring when no log_config is given and handlers already exist.',
@@ -511,8 +511,8 @@ export default {
       ],
       outcomes: [
         'The logging fix (kserve/kserve#4687) was merged upstream in March 2026 with three unit tests: user handlers are preserved, defaults apply when nothing is configured, and an explicit config overrides.',
-        'The domain validation fix (kserve/kserve#4919) adds two unit tests: an overlong DNS label no longer errors when ingress creation is disabled, and is still rejected when it is enabled. The pull request is still under review.',
-        'The runtimeClassName support (kserve/kserve#5198) adds unit tests for merging and overriding the field, and was verified locally by creating a ServingRuntime with runtimeClassName: nvidia and checking the resulting PodSpec.'
+        'The domain validation fix (kserve/kserve#4919) merged on December 11, 2026 (UTC+8). Regression tests cover both cases: long DNS labels no longer block reconciliation when ingress creation is disabled, and DNS validation still applies when it is enabled.',
+        'RuntimeClass support (kserve/kserve#5198) merged on December 10, 2026 (UTC+8). Unit tests cover merging and overriding runtimeClassName. I also verified locally that a ServingRuntime configured with runtimeClassName: nvidia passed the value to its PodSpec.'
       ],
       contributions: {
         logging: 'Logging configuration fix',
