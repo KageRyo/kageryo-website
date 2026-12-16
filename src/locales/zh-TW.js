@@ -54,10 +54,9 @@ export default {
   },
   home: {
     hero: {
-      introduction:
-        '嗨！我是健勳，目前就讀國立中正大學資訊工程研究所，主要發展方向是 Software Engineering、Backend／Platform 與 AI Systems。需求分析、系統設計、開發測試、部署上線和後續維護都實際做過。',
+      introduction: '我現在在中正讀資工所，平常寫後端，也做模型部署。',
       viewProjects: '查看作品集',
-      viewResume: 'Resume'
+      viewResume: '下載履歷（PDF）'
     },
     quote: {
       main: '人生和 Coding 一樣，都是從 print("Hello World"); 開始的。',
@@ -95,7 +94,7 @@ export default {
       previous: '上一張',
       next: '下一張',
       intro:
-        '是的沒錯，就是我本人！來自臺灣的開發者，目前就讀 {ccu} 的 {cs}。我有後端系統、AI／ML 系統整合、MLOps 和 Linux 基礎設施的實務經驗，也參與過 CNCF KServe 開源貢獻、智慧防災數位孿生平台、電腦視覺 AI 系統與跨國聯邦式學習專案。想看實際成果，歡迎到 {about} 或 {projects} 看看。',
+        '這裡放了幾個我做過的專案，也有我參與的開源工作。想看細節，可以逛逛{projects}。',
       links: {
         ccu: '國立中正大學',
         cs: '資訊工程研究所',
@@ -105,9 +104,9 @@ export default {
       },
       projects: {
         kserve:
-          '3 支 PR 已合併至 CNCF KServe 上游。為 GPU 和隔離式容器執行環境加入 RuntimeClass 支援，修正 RawDeployment 的 Reconciliation 失敗問題，並讓 Python SDK 保留使用者的日誌（Logging）設定。',
+          '3 支 PR 已合併至 CNCF KServe 上游。為 GPU 和隔離式容器執行環境加入 RuntimeClass 支援，修正 RawDeployment 的 Reconciliation 失敗問題。也修了 Python SDK 的日誌設定，讓它不會蓋掉使用者自己的設定。',
         tagTwin:
-          '擔任數位孿生系統設計組組長，帶領 4 人跨國研究團隊，以嘉義縣民雄鄉為驗證場域建置 TAG-Twin。使用 FastAPI、PostgreSQL／PostGIS 與 Redis 建置核心平台，整合地形、道路、降雨、淹水與風險資訊，並以 API／WebSocket 串接洪水模擬與 Unreal Engine 5 視覺化。',
+          '擔任數位孿生系統設計組組長，帶領 4 人跨國研究團隊，以嘉義縣民雄鄉為驗證場域建置 TAG-Twin。使用 FastAPI、PostgreSQL／PostGIS 與 Redis 建置核心平台，整合地形、道路、降雨、淹水與風險資訊。我負責把洪水模擬結果整理成平台能用的資料，再透過 API 和 WebSocket 提供給 Unreal Engine 5 場景。',
         federatedAqi:
           '主導 CCU × 印尼 UBM 跨國影像 AQI 聯邦學習專案的系統規劃與技術整合，銜接 Jakarta 與臺灣 6 測站共 7 個 Flower 聯邦客戶端的訓練成果，結合 Kubernetes、Kubeflow 與 KServe 完成推論與部署整合，並建置 Grafana 監控平台。',
         environmentalEnforcement:
@@ -129,7 +128,7 @@ export default {
         motto: '在自己的專業上盡力幫助別人，用心、堅持面對每一個挑戰。'
       },
       summary: [
-        '我是張健勳，目前就讀國立中正大學資訊工程研究所，預計 2027 年畢業。大學期間曾擔任一年後端軟體工程實習生，使用 Python、Django Ninja、PostgreSQL、MongoDB 參與 API、資料驗證、資料庫模型及測試開發，接觸較完整的軟體開發流程。',
+        '我是張健勳，目前就讀國立中正大學資訊工程研究所，預計 2027 年畢業。大學期間曾擔任一年後端軟體工程實習生，使用 Python、Django Ninja、PostgreSQL、MongoDB 參與 API、資料驗證、資料庫模型及測試開發，也和前端一起確認串接。',
         '進入研究所後，我逐漸朝軟體工程、系統軟體、平台工程、AI 系統與 MLOps 發展，實際使用 Linux、Docker、Kubernetes、持續整合與部署（CI/CD）及 AI 模型部署等技術，並參與 CNCF KServe 開源專案貢獻，累積閱讀大型專案程式碼、修正問題及撰寫測試的經驗。',
         '課程方面，大學修過嵌入式系統，用 ESP32、Arduino 與 NodeMCU 做感測器整合和無線連線；研究所修數位積體電路設計，用 Verilog 做 RTL 設計與功能模擬，並完成 APR、DRC/LVS 等實體設計與驗證流程。我也擔任過「軟體工程」與「系統程式（全英語授課）」課程助教，協助學生實作、解答程式問題及準備教材。',
         '目前主要參與智慧防災數位孿生平台開發，負責後端、資料與平台整合，並協調跨組資料格式、API 及系統介面。我也參與實驗室與印度 Saintgits、印尼 UBM 大學合作的跨國聯邦學習平台，負責系統規劃、整合與部署，接觸 Kubernetes、Kubeflow、KServe 及 Grafana。',
@@ -189,7 +188,7 @@ export default {
             organization: '國立中正大學',
             role: '研究助理／專案小組負責人',
             summary:
-              '於國立中正大學嵌入式系統實驗室與人工智慧與永續發展研究中心參與 AI、智慧城市與數位孿生相關研究與系統開發，負責智慧防災數位孿生系統（TAG-Twin）的 Software／Backend／AI Systems 整合、資料工程、系統部署及專案協調。',
+              '我在中正大學的嵌入式系統實驗室與人工智慧與永續發展研究中心，帶領四人小組做智慧防災數位孿生系統（TAG-Twin），主要負責平台後端、資料串接和部署。',
             highlights: [
               '使用 Python、FastAPI、PostgreSQL／PostGIS 開發 API、空間資料服務及研究資料處理流程。',
               '建置與維護資料與 AI／ML inference pipeline，整合 GIS、模擬結果、模型輸出與其他異質資料，支援模型實驗、推論服務及數位孿生系統。',
