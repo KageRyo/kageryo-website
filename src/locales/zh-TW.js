@@ -54,7 +54,8 @@ export default {
   },
   home: {
     hero: {
-      introduction: '我現在在中正讀資工所，平常寫後端，也做模型部署。',
+      introduction:
+        '嗨！我是健勳，目前就讀國立中正大學資訊工程研究所，主要發展方向是 Software Engineering、Backend／Platform 與 AI Systems。需求分析、系統設計、開發測試、部署上線和後續維護都實際做過。',
       viewProjects: '查看作品集',
       viewResume: '下載履歷（PDF）'
     },
@@ -94,7 +95,7 @@ export default {
       previous: '上一張',
       next: '下一張',
       intro:
-        '這裡放了幾個我做過的專案，也有我參與的開源工作。想看細節，可以逛逛{projects}。',
+        '是的沒錯，就是我本人！來自臺灣的開發者，目前就讀 {ccu} 的 {cs}。我有後端系統、AI／ML 系統整合、MLOps 和 Linux 基礎設施的實務經驗，也參與過 CNCF KServe 開源貢獻、智慧防災數位孿生平台、電腦視覺 AI 系統與跨國聯邦式學習專案。想看實際成果，歡迎到 {about} 或 {projects} 看看。',
       links: {
         ccu: '國立中正大學',
         cs: '資訊工程研究所',
